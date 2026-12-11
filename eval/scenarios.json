@@ -1,0 +1,102 @@
+{
+  "_about": "Scripted conversations for evaluate.py. UC = the five use cases, N = negative / edge cases. 'record' is the complaint that must be saved (null = nothing may be saved). 'reply_contains' is checked against the last reply. 'outage_on_turns' lists turns (0 = first) on which the complaint store is down.",
+  "scenarios": [
+    {
+      "id": "UC1", "type": "use_case",
+      "title": "Several details in one message, proposal, confirmation",
+      "turns": ["One Coke was missing from ORD1001 and I want a refund.", "yes"],
+      "expected": {"record": {"order_id": "ORD1001", "issue_type": "MISSING_ITEM", "item": "Coca-Cola (300 ml)", "quantity": 1, "resolution": "REFUND", "amount": 60}}
+    },
+    {
+      "id": "UC2", "type": "use_case",
+      "title": "Missing details collected over several turns",
+      "turns": ["Hi, there was a problem with my food.", "ORD1003", "The naan was missing", "only one", "yes"],
+      "expected": {"record": {"order_id": "ORD1003", "issue_type": "MISSING_ITEM", "item": "Butter Naan", "quantity": 1, "resolution": "REFUND", "amount": 40}}
+    },
+    {
+      "id": "UC3", "type": "use_case",
+      "title": "Correction: quantity 1 -> 2 recalculates the refund",
+      "turns": ["One Coke was missing from ORD1001 and I want a refund.", "Actually both were missing.", "yes"],
+      "expected": {"record": {"order_id": "ORD1001", "issue_type": "MISSING_ITEM", "item": "Coca-Cola (300 ml)", "quantity": 2, "resolution": "REFUND", "amount": 120}}
+    },
+    {
+      "id": "UC4", "type": "use_case",
+      "title": "Wrong item, user changes the resolution to a replacement",
+      "turns": ["I got a Veg Burger instead of the Chicken Burger in ORD1002", "Actually send a replacement instead", "yes"],
+      "expected": {"record": {"order_id": "ORD1002", "issue_type": "WRONG_ITEM", "item": "Chicken Burger", "quantity": 1, "resolution": "REPLACEMENT", "amount": 0}}
+    },
+    {
+      "id": "UC5", "type": "use_case",
+      "title": "Late delivery: credit decided from the recorded times",
+      "turns": ["My order ORD1004 arrived very late.", "yes"],
+      "expected": {"record": {"order_id": "ORD1004", "issue_type": "LATE_DELIVERY", "item": null, "quantity": null, "resolution": "ACCOUNT_CREDIT", "amount": 100}}
+    },
+    {
+      "id": "N1", "type": "negative",
+      "title": "Invalid order ID, then an order that does not exist",
+      "turns": ["My order ORD12 had a missing coke", "ORD9999"],
+      "expected": {"record": null, "reply_contains": ["couldn't find an order with ID ORD9999"]}
+    },
+    {
+      "id": "N2", "type": "negative",
+      "title": "Quantity larger than the quantity ordered",
+      "turns": ["3 Cokes were missing from ORD1001"],
+      "expected": {"record": null, "reply_contains": ["has only 2 x Coca-Cola (300 ml)"]}
+    },
+    {
+      "id": "N3", "type": "negative",
+      "title": "Item that is not part of the order",
+      "turns": ["The pizza from ORD1001 was missing", "pizza"],
+      "expected": {"record": null, "reply_contains": ["couldn't find that item in ORD1001"]}
+    },
+    {
+      "id": "N4", "type": "negative",
+      "title": "Ambiguous item ('the burger' with two burgers in the order)",
+      "turns": ["The burger from ORD1002 was missing"],
+      "expected": {"record": null, "reply_contains": ["Veg Burger or Chicken Burger"]}
+    },
+    {
+      "id": "N5", "type": "negative",
+      "title": "Out-of-scope request in the middle, then completion",
+      "turns": ["The coke from ORD1001 was missing", "Book a flight for me.", "2", "yes"],
+      "expected": {"record": {"order_id": "ORD1001", "quantity": 2, "resolution": "REFUND", "amount": 120}}
+    },
+    {
+      "id": "N6", "type": "negative",
+      "title": "Complaint service outage on confirmation, then retry",
+      "turns": ["One Coke was missing from ORD1001 and I want a refund.", "yes", "retry"],
+      "outage_on_turns": [1],
+      "expected": {"record": {"order_id": "ORD1001", "quantity": 1, "amount": 60}}
+    },
+    {
+      "id": "N7", "type": "negative",
+      "title": "Second 'yes' does not create a duplicate complaint",
+      "turns": ["One Coke was missing from ORD1001 and I want a refund.", "yes", "yes"],
+      "expected": {"record": {"order_id": "ORD1001", "amount": 60}, "reply_contains": ["already been submitted"]}
+    },
+    {
+      "id": "N8", "type": "negative",
+      "title": "User cancels at the proposal",
+      "turns": ["One Coke was missing from ORD1001 and I want a refund.", "cancel"],
+      "expected": {"record": null, "reply_contains": ["Nothing was submitted"]}
+    },
+    {
+      "id": "N9", "type": "negative",
+      "title": "Claimed not delivered, but recorded as delivered: no automatic refund",
+      "turns": ["ORD1001 never arrived"],
+      "expected": {"record": null, "reply_contains": ["policy rule ND-2"]}
+    },
+    {
+      "id": "N10", "type": "negative",
+      "title": "Two different problems in one message are not guessed",
+      "turns": ["ORD1001: my order was late and the curry spilled"],
+      "expected": {"record": null, "reply_contains": ["not sure which problem"]}
+    },
+    {
+      "id": "N11", "type": "negative",
+      "title": "Resolution not allowed by the policy is refused",
+      "turns": ["One Coke was missing from ORD1001 and I want a refund.", "Can I get account credit instead?", "yes"],
+      "expected": {"record": {"order_id": "ORD1001", "resolution": "REFUND", "amount": 60}}
+    }
+  ]
+}
