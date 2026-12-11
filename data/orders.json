@@ -1,0 +1,164 @@
+{
+  "_meta": {
+    "description": "SYNTHETIC orders for academic use only. No real customers, restaurants, addresses or payment details.",
+    "version": "1.0",
+    "currency": "INR",
+    "money_unit": "whole rupees (integers)",
+    "timezone": "All timestamps are ISO-8601 with +05:30 offset"
+  },
+  "orders": [
+    {
+      "order_id": "ORD1001",
+      "scenario_note": "Delivered early (0 min delay). Coca-Cola x2 supports missing-item and quantity-correction tests.",
+      "restaurant_name": "Demo Spice Kitchen",
+      "items": [
+        {"item_id": "CHK_BIRYANI", "name": "Chicken Biryani", "unit_price": 280, "quantity": 1, "aliases": ["biryani"]},
+        {"item_id": "COKE_300", "name": "Coca-Cola (300 ml)", "unit_price": 60, "quantity": 2, "aliases": ["coke", "coca cola", "coca-cola"]}
+      ],
+      "subtotal": 400,
+      "delivery_fee": 30,
+      "taxes": 20,
+      "total": 450,
+      "currency": "INR",
+      "payment_method": "UPI",
+      "status": "DELIVERED",
+      "placed_at": "2026-12-05T19:00:00+05:30",
+      "promised_at": "2026-12-05T19:45:00+05:30",
+      "delivered_at": "2026-12-05T19:40:00+05:30"
+    },
+    {
+      "order_id": "ORD1002",
+      "scenario_note": "Delivered on time. Two burgers (later ambiguity test) and fries x2.",
+      "restaurant_name": "Demo Burger Street",
+      "items": [
+        {"item_id": "VEG_BURGER", "name": "Veg Burger", "unit_price": 150, "quantity": 1},
+        {"item_id": "CHK_BURGER", "name": "Chicken Burger", "unit_price": 180, "quantity": 1},
+        {"item_id": "FRIES", "name": "French Fries", "unit_price": 90, "quantity": 2, "aliases": ["fries"]}
+      ],
+      "subtotal": 510,
+      "delivery_fee": 40,
+      "taxes": 26,
+      "total": 576,
+      "currency": "INR",
+      "payment_method": "CARD",
+      "status": "DELIVERED",
+      "placed_at": "2026-12-05T20:00:00+05:30",
+      "promised_at": "2026-12-05T20:40:00+05:30",
+      "delivered_at": "2026-12-05T20:35:00+05:30"
+    },
+    {
+      "order_id": "ORD1003",
+      "scenario_note": "Delivered 20 min late -> late-delivery tier with no compensation (<30 min).",
+      "restaurant_name": "Demo Curry House",
+      "items": [
+        {"item_id": "PANEER_BM", "name": "Paneer Butter Masala", "unit_price": 240, "quantity": 1, "aliases": ["paneer masala", "paneer"]},
+        {"item_id": "BUTTER_NAAN", "name": "Butter Naan", "unit_price": 40, "quantity": 3, "aliases": ["naan"]}
+      ],
+      "subtotal": 360,
+      "delivery_fee": 30,
+      "taxes": 18,
+      "total": 408,
+      "currency": "INR",
+      "payment_method": "UPI",
+      "status": "DELIVERED",
+      "placed_at": "2026-12-06T13:00:00+05:30",
+      "promised_at": "2026-12-06T13:45:00+05:30",
+      "delivered_at": "2026-12-06T14:05:00+05:30"
+    },
+    {
+      "order_id": "ORD1004",
+      "scenario_note": "Delivered 45 min late -> INR 100 account credit (30 min or more).",
+      "restaurant_name": "Demo Dosa Corner",
+      "items": [
+        {"item_id": "MASALA_DOSA", "name": "Masala Dosa", "unit_price": 120, "quantity": 2, "aliases": ["dosa"]},
+        {"item_id": "FILTER_COFFEE", "name": "Filter Coffee", "unit_price": 50, "quantity": 2, "aliases": ["coffee"]}
+      ],
+      "subtotal": 340,
+      "delivery_fee": 25,
+      "taxes": 17,
+      "total": 382,
+      "currency": "INR",
+      "payment_method": "WALLET",
+      "status": "DELIVERED",
+      "placed_at": "2026-12-06T08:50:00+05:30",
+      "promised_at": "2026-12-06T09:30:00+05:30",
+      "delivered_at": "2026-12-06T10:15:00+05:30"
+    },
+    {
+      "order_id": "ORD1005",
+      "scenario_note": "Delivered 75 min late -> INR 100 account credit (30 min or more).",
+      "restaurant_name": "Demo Pizza Plaza",
+      "items": [
+        {"item_id": "MARGHERITA_L", "name": "Large Margherita Pizza", "unit_price": 450, "quantity": 3, "aliases": ["pizza", "margherita", "margherita pizza"]},
+        {"item_id": "GARLIC_BREAD", "name": "Garlic Bread", "unit_price": 150, "quantity": 2}
+      ],
+      "subtotal": 1650,
+      "delivery_fee": 0,
+      "taxes": 83,
+      "total": 1733,
+      "currency": "INR",
+      "payment_method": "CARD",
+      "status": "DELIVERED",
+      "placed_at": "2026-12-05T20:00:00+05:30",
+      "promised_at": "2026-12-05T20:45:00+05:30",
+      "delivered_at": "2026-12-05T22:00:00+05:30"
+    },
+    {
+      "order_id": "ORD1006",
+      "scenario_note": "Delivered 70 min late -> INR 100 account credit (30 min or more).",
+      "restaurant_name": "Demo Wok Express",
+      "items": [
+        {"item_id": "HAKKA_NOODLES", "name": "Veg Hakka Noodles", "unit_price": 160, "quantity": 1, "aliases": ["noodles", "hakka noodles"]},
+        {"item_id": "SPRING_ROLLS", "name": "Spring Rolls", "unit_price": 120, "quantity": 1}
+      ],
+      "subtotal": 280,
+      "delivery_fee": 30,
+      "taxes": 15,
+      "total": 325,
+      "currency": "INR",
+      "payment_method": "UPI",
+      "status": "DELIVERED",
+      "placed_at": "2026-12-06T12:30:00+05:30",
+      "promised_at": "2026-12-06T13:10:00+05:30",
+      "delivered_at": "2026-12-06T14:20:00+05:30"
+    },
+    {
+      "order_id": "ORD1007",
+      "scenario_note": "Delivery failed (never delivered) -> full order refund under NOT_DELIVERED.",
+      "restaurant_name": "Demo Shawarma Hub",
+      "items": [
+        {"item_id": "CHK_SHAWARMA", "name": "Chicken Shawarma", "unit_price": 180, "quantity": 2, "aliases": ["shawarma"]},
+        {"item_id": "HUMMUS_PITA", "name": "Hummus with Pita", "unit_price": 120, "quantity": 1, "aliases": ["hummus"]}
+      ],
+      "subtotal": 480,
+      "delivery_fee": 30,
+      "taxes": 24,
+      "total": 534,
+      "currency": "INR",
+      "payment_method": "UPI",
+      "status": "DELIVERY_FAILED",
+      "placed_at": "2026-12-06T21:00:00+05:30",
+      "promised_at": "2026-12-06T21:40:00+05:30",
+      "delivered_at": null
+    },
+    {
+      "order_id": "ORD1008",
+      "scenario_note": "Delivered on time. Brownies x2 for a second missing-item example.",
+      "restaurant_name": "Demo Sweet Tooth Bakery",
+      "items": [
+        {"item_id": "CHOC_BROWNIE", "name": "Chocolate Brownie", "unit_price": 140, "quantity": 2, "aliases": ["brownie"]},
+        {"item_id": "VANILLA_TUB", "name": "Vanilla Ice Cream Tub", "unit_price": 100, "quantity": 1, "aliases": ["ice cream", "vanilla ice cream"]}
+      ],
+      "subtotal": 380,
+      "delivery_fee": 30,
+      "taxes": 19,
+      "total": 429,
+      "currency": "INR",
+      "payment_method": "CARD",
+      "status": "DELIVERED",
+      "placed_at": "2026-12-06T15:45:00+05:30",
+      "promised_at": "2026-12-06T16:30:00+05:30",
+      "delivered_at": "2026-12-06T16:25:00+05:30"
+    }
+  ]
+}
