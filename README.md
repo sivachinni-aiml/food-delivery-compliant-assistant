@@ -81,6 +81,6 @@ Assistant: Your complaint has been submitted. Complaint ID: CMP-0001 ...
 
 ## AI assistance
 
-This project was developed with the help of Claude Code (an AI coding
-assistant). The code has been reviewed, run and tested by the author; details
+This project was developed with the help of AI coding
+assistant. The code has been reviewed, run and tested by the author; details
 are given in the technical report.
